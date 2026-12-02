@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
     <head>
-        
+        <title>Mathe</title>
+        <meta charset="UTF-8">
+        <style>
+            iframe { width: 100%; height: 100vh; border: 0; }
+        </style>
+
     </head>
     <body>
-        
-        <iframe src="1.html" width="100%" height=650></iframe>
+        <iframe src="1.html"></iframe>
+        <iframe src="2.html"></iframe>
+        <iframe src="3.html">S</iframe>
 
-        <iframe src="2.html" width="100%" height=800></iframe>
+        <!-- Iframe-Resizer-->
+         <script src="https://cdn.jsdelivr.net/npm/@iframe-resizer/parent@5.5.9"></script>
+        <script>iframeResize({license: 'GPLv3', log: 'collapsed'}, 'iframe');
+        </script>
     </body>
 </html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Quadratische Funktionen</title>
+
+        <!-- Geogebra-Elemente -->
+        <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+        <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.js"></script>
+
+        <!-- Latex-Zeug: -->
+        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.0.1/es5/tex-mml-chtml.js"></script>
+
+        <!-- iframe-resizer, Quelle: https://iframe-resizer.com/ -->
+        <script async src="https://cdn.jsdelivr.net/npm/@iframe-resizer/child@5.5.9"></script>
+    </head>
+    <body>
+        <h1>Normalform</h1>
+        <p>Die Normalform gibt den Y-Achseschnittpunkt an und lässt sich für Formeln wie die PQ-Formel nutzen.</p>
+        <p>\[f(x)=x^2+px+q\]</p>
+        <p>p beschreibt dabei den Y-Achseschnittpunkt.</p>
+        <input type="range" id="p" min="-5" max="5" step="1" value="0">
+        <input type="range" id="q" min="-5" max="5" step="1" value="0">
+    </body>
+</html>
