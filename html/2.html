@@ -7,6 +7,8 @@
 
     <title>Quadratische Funktionen</title>
 
+    <link rel="stylesheet" href="../style/style.css">
+
     <!-- Geogebra-Elemente -->
     <script src="https://www.geogebra.org/apps/deployggb.js"></script>
     <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.js"></script>
@@ -18,44 +20,58 @@
     <script async src="https://cdn.jsdelivr.net/npm/@iframe-resizer/child@5.5.9"></script>
 </head>
 
-<body>
-
+<input>
     <h1>Scheitelpunktform</h1>
 
-    <p>
-        Um diese Parabel entlang der X-Achse zu verschieben, muss man x mit d subtrahieren,
-        und das Ergebnis davon quadrieren:
-    </p>
+    <p>Um diese Parabel entlang der X-Achse zu verschieben, muss man x mit d subtrahieren, und das Ergebnis davon quadrieren:</p>
     <p>\[f(x) = (x-d)^2\]</p>
-    <p>
-        Für eine Verschiebung entlang der Y-Achse muss man nach dem Quadrieren e addieren:
-    </p>
+    <p>Für eine Verschiebung entlang der Y-Achse muss man nach dem Quadrieren e addieren:</p>
     <p>\[f(x) = (x-d)^2+e\]</p>
     <p>Der Scheitelpunkt S lässt sich so beschreiben:</p>
     <p>\[S(d|e)\]</p>
     <p>Um die Parabel zu strecken oder zu stauchen, multipliziert man mit a:</p>
     <p>\[f(x) = a(x-d)^2+e\]</p>
-    <input type="range" id="p" min="-5" max="5" step="1" value="0">
-    <input type="range" id="q" min="-5" max="5" step="1" value="0">
-    <div id="ggb2"></div>
+    <div>
+        <input type="range" id="a" min="-5" max="5" step="0.2" value="1">
+        <input type="range" id="d" min="-5" max="5" step="1" value="0">
+        <input type="range" id="e" min="-5" max="5" step="1" value="0">
+    </div>
+    <div id="ggb"></div>
 
     <script>
-        var params = {
-            appName: "classic",
-            width: window.innerWidth,
-            height: 500,
-            showToolBar: false,
-            showMenuBar: false,
-            showAlgebraInput: false,
-            showResetIcon: true,
-            filename: "./ggb/2.ggb"
-        };
+            var params = {
+                appName: "classic",
+                width: window.innerWidth,
+                height: 500,
+                showToolBar: false,
+                showMenuBar: false,
+                showAlgebraInput: false,
+                showResetIcon: true,
+                filename: "./ggb/2.ggb",
+                appletOnLoad: function(api) {
+                    var a = document.getElementById("a");
+                    var e = document.getElementById("e");
+                    var d = document.getElementById("d");
 
-        var applet = new GGBApplet(params, true);
+                    a.addEventListener("input", function() {
+                        api.setValue("a", parseFloat(a.value));
+                    });
 
-        window.addEventListener("load", function() {
-            applet.inject("ggb");
-        });
+                    d.addEventListener("input", function() {
+                        api.setValue("d", parseFloat(d.value));
+                    });
+
+                    e.addEventListener("input", function() {
+                        api.setValue("e", parseFloat(e.value));
+                    });
+                }
+            }
+
+            var applet = new GGBApplet(params, true);
+
+            window.addEventListener("load", function() {
+                applet.inject("ggb");
+            });
     </script>
 
 </body>
