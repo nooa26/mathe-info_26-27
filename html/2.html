@@ -35,6 +35,8 @@
     <p>\[S(d|e)\]</p>
     <p>Um die Parabel zu strecken oder zu stauchen, multipliziert man mit a:</p>
     <p>\[f(x) = a(x-d)^2+e\]</p>
+    <input type="range" id="p" min="-5" max="5" step="1" value="0">
+    <input type="range" id="q" min="-5" max="5" step="1" value="0">
     <div id="ggb2"></div>
 
     <script>
@@ -52,7 +54,7 @@
         var applet = new GGBApplet(params, true);
 
         window.addEventListener("load", function() {
-            applet.inject("ggb2");
+            applet.inject("ggb");
         });
     </script>
 

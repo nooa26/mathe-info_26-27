@@ -21,7 +21,46 @@
         <p>Die Normalform gibt den Y-Achseschnittpunkt an und lässt sich für Formeln wie die PQ-Formel nutzen.</p>
         <p>\[f(x)=x^2+px+q\]</p>
         <p>p beschreibt dabei den Y-Achseschnittpunkt.</p>
-        <input type="range" id="p" min="-5" max="5" step="1" value="0">
-        <input type="range" id="q" min="-5" max="5" step="1" value="0">
+        <div>
+            <p>\[p\]</p>
+            <input type="range" id="p" min="-5" max="5" step="1" value="0">
+        </div>
+        <div>
+            <p>\[q\]</p>
+            <input type="range" id="q" min="-5" max="5" step="1" value="0">
+        </div>
+        <div id="ggb"></div>
+
+        <script>
+
+            var params = {
+                appName: "classic",
+                width: window.innerWidth,
+                height: 500,
+                showToolBar: false,
+                showMenuBar: false,
+                showAlgebraInput: false,
+                showResetIcon: true,
+                filename: "./ggb/3.ggb",
+                appletOnLoad: function(api) {
+                    var p = document.getElementById("p");
+                    var q = document.getElementById("q");
+
+                    p.addEventListener("input", function() {
+                        api.setValue("p", parseFloat(p.value));
+                    });
+
+                    q.addEventListener("input", function() {
+                        api.setValue("q", parseFloat(q.value));
+                    });
+                }
+            }
+
+            var applet = new GGBApplet(params, true);
+
+            window.addEventListener("load", function() {
+                applet.inject("ggb");
+            });
+    </script>
     </body>
 </html>

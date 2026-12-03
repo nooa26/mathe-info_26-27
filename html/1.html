@@ -28,7 +28,7 @@
     </p>
     <p>\[f(x) = x^2\]</p>
 
-    <div id="ggb1"></div>
+    <div id="ggb"></div>
 
     <script>
         var params = {
@@ -44,9 +44,7 @@
 
         var applet = new GGBApplet(params, true);
 
-        window.addEventListener("load", function() {
-            applet.inject("ggb1");
-        });
+        window.addEventListener("load", function() {applet.inject("ggb");});
     </script>
 
 </body>
