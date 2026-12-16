@@ -3,8 +3,22 @@
     <head>
         <title>MAthe</title>
     </head>
+
     <body>
         <h1>Quadratische Gleichungen</h1>
+
+    <h1>Quadratische Gleichungen</h1>
+    <label for="thema">Thema suchen:</label>
+    <input list="themen" id="thema">
+
+    <datalist id="themen">
+        <option value="Grundlage" data-link="html/1.html"></option>
+        <option value="Scheitelpunkt" data-link="html/2.html"></option>
+        <option value="Normalform" data-link="html/3.html"></option>
+    </datalist>
+
+    <button onclick="const o = document.querySelector(`option[value='${thema.value}']`); if (o) location.href = o.dataset.link">Los gehts!</button>
+
         <a href="html/main.html">Los gehts!</a>
     </body>
 </html>

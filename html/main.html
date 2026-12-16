@@ -5,27 +5,41 @@
         <meta charset="UTF-8">
         <style>iframe { width: 100%; height: 100vh; border: 0; }</style>
         <link rel="stylesheet" href="../style/style.css">
-
     </head>
+
     <body>
-        <iframe src="1.html"></iframe>
-        <iframe src="2.html"></iframe>
-        <iframe src="3.html">S</iframe>
-        <button id="1"></button>
-        <button id="2"></button>
+        <button type="button" class="menu-btn" onclick="Menu()">☰ Menü</button>
+
+        <nav id="menu" class="side-nav" aria-label="Hauptnavigation">
+            <button type="button" class="close-btn" onclick="Menu()">✕</button>
+            <ul>
+                <li><a href="1.html">Grundsatz</a></li>
+                <li><a href="2.html">Scheitelpunktform</a></li>
+                <li><a href="3.html">Normalform</a></li>
+            </ul>
+        </nav>
+
+        <iframe id="iframe" src="1.html"></iframe>
+        <button type="button" id="zurück" onclick="dings(-1)"><</button>
+        <button type="button" id="vor" onclick="dings(1)">></button>
 
         <!-- Iframe-Resizer-->
-         <script src="https://cdn.jsdelivr.net/npm/@iframe-resizer/parent@5.5.9"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@iframe-resizer/parent@5.5.9"></script>
         <script>iframeResize({license: 'GPLv3', log: 'collapsed'}, 'iframe');</script>
+        <!-- Ende-->
+
         <script>
-            var button1 = document.getElementById("1");
-        <meta charset="UTF-8">
-        <style>iframe { width: 100%; height: 100vh; border: 0; }</style>
-        <link rel="stylesheet" href="../styl
-            var button2 = document.getElementById("2");
-            const iframes = ["1.html", "2.html", "3.html"];
+            const seiten = ['1.html', '2.html', '3.html'];
+            let index = 0;
 
+            function dings(a) {
+                index = (index + a) % seiten.length;
+                document.getElementById('iframe').src = seiten[index];
+            }
 
+            function Menu() {
+                document.getElementById("menu").classList.toggle("open");
+            }
         </script>
     </body>
 </html>

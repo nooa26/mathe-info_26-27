@@ -1,0 +1,13 @@
+.side-nav {
+    position: fixed;
+    top: 0;
+    left: -250px;       /* Links außerhalb verstecken */
+    width: 250px;
+    height: 100vh;
+    transition: left 0.3s ease;
+    z-index: 1000;      /* Über dem iFrame anzeigen */
+}
+
+.side-nav.open {
+    left: 0;            /* Ins Bild fahren */
+}
