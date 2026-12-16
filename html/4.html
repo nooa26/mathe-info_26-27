@@ -22,8 +22,45 @@
     </head>
 
     <body>
+        <h1>Faktorisierte Form</h1>
+        <p>Die faktorisierte Form gibt die Nullstellen, also die Werte, bei denen \(f(x)\) gleich \(0\) ist, an.</p>
+        <p>\[f(x)=a(x-x_1)(x-x_2)\]</p>
+        <p>\(x_1\) und \(x_2\) geben dabei die Nullstellen an.</p>
+        <h4>Achtung! Die Vorzeichen von \(x_1\) und \(x_2\) müssen dabei umgekehrt werden, also bei z.B. \(f(x)=a(x-3)(x+5)\) sind die Nullstellen \(\mathbb{L} = (3, -5)\)</h4>
 
+        <p>\(x_1\):</p><input id="x1" type="range" min="-5" max="5" step="1" value="0">
+        <p>\(x_2\):</p><input id="x2" type="range" min="-5" max="5" step="1" value="0">
+        <div id="ggb"></div>
 
+        <script>
+            var params = {
+                appName: "classic",
+                width: window.innerWidth,
+                height: 500,
+                showToolBar: false,
+                showMenuBar: false,
+                showAlgebraInput: false,
+                showResetIcon: true,
+                filename: "./ggb/4.ggb",
+                appletOnLoad: function(api) {
+                    var x1 = document.getElementById("x1");
+                    var x2 = document.getElementById("x2");
 
+                    x2.addEventListener("input", function() {
+                        api.setValue("x_2", parseFloat(x2.value));
+                    });
+
+                    x1.addEventListener("input", function() {
+                        api.setValue("x_1", parseFloat(x1.value));
+                    });
+                }
+            }
+
+            var applet = new GGBApplet(params, true);
+
+            window.addEventListener("load", function() {
+                applet.inject("ggb");
+            });
+    </script>
     </body>
 </html>
